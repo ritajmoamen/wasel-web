@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>وَاصِل | عالم أكثر إتاحة للجميع</title>
+
+    <meta name="description" content="وَاصِل منصة تساعد الأشخاص ذوي الإعاقة على اكتشاف الأماكن والخدمات المهيأة للجميع.">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header class="header">
+
+        <div class="container navbar">
+
+            <a href="#" class="logo">
+                وَاصِل
+                <span>.</span>
+            </a>
+
+            <nav class="nav-links">
+
+                <a href="#home">الرئيسية</a>
+                <a href="#explore">اكتشف الأماكن</a>
+                <a href="#about">عن وَاصِل</a>
+                <nav class="nav-links">
+             <a href="#suggest">اقترح مكانًا</a>
+
+
+
+            </nav>
+
+            <a href="#explore" class="nav-button">
+                ابدأ الآن
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- Hero Section -->
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="container hero-content">
+
+                <div class="hero-text">
+
+                    <span class="hero-label">
+                        التكنولوجيا من أجل الجميع
+                    </span>
+
+                    <h1>
+                        العالم للجميع،
+                        <span>والإتاحة حق للجميع.</span>
+                    </h1>
+
+                    <p>
+                      وَاصِل منصة تساعدك على اكتشاف الأماكن
+                      والخدمات المهيأة للأشخاص ذوي الإعاقة في محافظة المنيا،
+                      لتجعل الوصول أسهل والحياة أكثر استقلالية    
+                    </p>
+
+                    <a href="#explore" class="primary-button">
+                        اكتشف الأماكن
+                    </a>
+
+                </div>
+
+                <div class="hero-visual">
+
+                    <div class="visual-card">
+                        <span class="visual-icon">♿</span>
+                        <h3>إمكانية الوصول للجميع</h3>
+                        <p>نحو مجتمع أكثر شمولًا.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Features Section -->
+
+        <section class="features" id="about">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span>ماذا نقدم؟</span>
+
+                    <h2>كل ما تحتاجه في مكان واحد</h2>
+
+                    <p>
+                        أدوات تساعدك على اتخاذ قرارات أفضل
+                        والوصول إلى الأماكن المناسبة.
+                    </p>
+
+                </div>
+
+                <div class="features-grid">
+
+                    <div class="feature-card">
+                        <span>📍</span>
+                        <h3>اكتشاف الأماكن</h3>
+                        <p>ابحث عن الأماكن والخدمات المهيأة بالقرب منك.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <span>♿</span>
+                        <h3>معلومات الإتاحة</h3>
+                        <p>تعرف على تجهيزات المكان ومدى ملاءمته لاحتياجاتك.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <span>🤝</span>
+                        <h3>مشاركة المجتمع</h3>
+                        <p>ساعد الآخرين بمشاركة تجاربك وملاحظاتك.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Explore Section -->
+
+        <section class="explore" id="explore">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span>اكتشف بنفسك</span>
+
+                    <h2>ابحث عن المكان المناسب</h2>
+
+                    <p>
+                       ابحث عن الأماكن والخدمات المهيأة في المنيا.
+                    </p>
+
+                </div>
+<p class="coverage-note">
+    المتاح حاليًا: محافظة المنيا. قريبًا: باقي محافظات مصر.
+</p>
+                <div class="search-box">
+
+                    <input
+                        type="text"
+                        id="placeSearch"
+                        placeholder="اكتب اسم المكان أو المدينة..."
+                    >
+                    <select id="governorateFilter">
+    <option value="all"><option value="all">المنيا</option></option>
+</select>
+
+                    <select id="categoryFilter">
+
+                        <option value="all">كل التصنيفات</option>
+                        <option value="hospital">مستشفيات</option>
+                        <option value="school">مدارس</option>
+                        <option value="restaurant">مطاعم</option>
+
+                    </select>
+
+                    <button id="searchButton">
+                        بحث
+                    </button>
+
+                </div>
+<div id="map" aria-label="خريطة الأماكن"></div>
+                <div id="results" class="results-container">
+
+                    <p class="empty-message">
+                        ستظهر نتائج البحث هنا.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+<!-- Suggest a Place -->
+
+<section class="suggest-place" id="suggest">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span>شاركنا في تحسين الإتاحة</span>
+
+            <h2>اقترح مكانًا جديدًا</h2>
+
+            <p>
+                ساعد الآخرين من خلال اقتراح أماكن وخدمات جديدة.
+            </p>
+
+        </div>
+
+        <form id="suggestPlaceForm">
+
+            <div class="form-group">
+
+                <label for="newPlaceName">اسم المكان</label>
+
+                <input
+                    type="text"
+                    id="newPlaceName"
+                    placeholder="اكتب اسم المكان"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="newPlaceCategory">نوع المكان</label>
+
+                <select id="newPlaceCategory" required>
+
+                    <option value="">اختر التصنيف</option>
+                    <option value="hospital">مستشفى</option>
+                    <option value="school">مدرسة</option>
+                    <option value="restaurant">مطعم</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="newPlaceGovernorate">المحافظة</label>
+
+                <select id="newPlaceGovernorate" required>
+
+                    <option value="">اختر المحافظة</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="newPlaceCity">المدينة أو المركز</label>
+
+                <input
+                    type="text"
+                    id="newPlaceCity"
+                    placeholder="اكتب المدينة أو المركز"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="newPlaceAddress">العنوان</label>
+
+                <input
+                    type="text"
+                    id="newPlaceAddress"
+                    placeholder="اكتب عنوان المكان"
+                    required
+                >
+
+            </div>
+
+            <button type="submit" class="submit-place-button">
+
+                إرسال الاقتراح للمراجعة
+
+            </button>
+
+            <p id="suggestionMessage" role="status"></p>
+
+        </form>
+
+    </div>
+
+</section>
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <h2>وَاصِل<span>.</span></h2>
+
+            <p>
+                لأن الوصول حق، والإتاحة مسؤولية الجميع.
+            </p>
+
+            <p class="copyright">
+                © 2026 وَاصِل. جميع الحقوق محفوظة.
+            </p>
+
+        </div>
+
+    </footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="script.js"></script>
+<script type="module" src="suggest.js"></script>
+</body>
+
+</html>
